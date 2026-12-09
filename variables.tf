@@ -17,6 +17,10 @@ Optional:
     - tenant (block):
         - tenant_display_name (required)
         - tenant_identifier (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -38,6 +42,11 @@ EOT
       tenant_display_name = string
       tenant_identifier   = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

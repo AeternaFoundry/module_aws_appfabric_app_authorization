@@ -33,5 +33,14 @@ resource "aws_appfabric_app_authorization" "appfabric_app_authorizations" {
       tenant_identifier   = tenant.value.tenant_identifier
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
